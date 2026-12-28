@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080c14" />
+  <title>VolpSound — Protocolo de 7 Noches | Kit de Apoyo</title>
+  <meta name="description" content="Portal oficial de apoyo digital para el libro Protocolo de 7 Noches de VolpSound: Kit WAV gratuito, App Android, YouTube 10h Black Screen y Streaming." />
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #111c33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Barra de idioma */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 10px 14px;
+      background: rgba(17, 24, 39, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .lang-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    select#langSelect {
+      background: #0b1120;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select#langSelect:focus {
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4.2vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Tarjetas de los 4 botones */
+    .buttons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .btn-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-card:hover, .btn-card:focus-visible {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .btn-card.featured {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.08), var(--surface));
+    }
+
+    .btn-card.featured:hover {
+      border-color: rgba(52, 211, 153, 0.7);
+    }
+
+    .num-badge {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-card.featured .num-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+    }
+
+    .btn-card.featured .tag {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card-cta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-card.featured .card-cta {
+      color: var(--emerald);
+    }
+
+    /* Guía rápida por noche */
+    .night-guide {
+      background: rgba(17, 24, 39, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .night-guide h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .night-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .night-list li strong {
+      color: var(--text);
+    }
+
+    /* Aviso de volumen y descargo */
+    .disclaimer {
+      background: rgba(251, 191, 36, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .disclaimer strong {
+      color: var(--amber);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Pills rápidas de idioma en pie */
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .lang-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-pill:hover, .lang-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="lang-bar">
+      <div class="brand-mini">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>VolpSound</span>
+      </div>
+      <div class="lang-select-wrap">
+        <label class="lang-label" for="langSelect" id="langLabel">Idioma</label>
+        <select id="langSelect" aria-label="Language selector"></select>
+      </div>
+    </div>
+
+    <header class="hero">
+      <span class="badge" id="badgeText"></span>
+      <h1 id="heroTitle"></h1>
+      <p class="subtitle" id="heroSubtitle"></p>
+    </header>
+
+    <section class="buttons-grid" aria-label="Recursos oficiales">
+      <!-- BOTÓN 1: Gumroad Free Sampler -->
+      <a class="btn-card featured"
+         href="https://volpsound.gumroad.com/l/free-sampler?utm_source=amazon_book&utm_medium=guia&utm_campaign=protocolo_7n"
+         target="_blank" rel="noopener noreferrer">
+        <div class="num-badge">1</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title" id="b1Title"></span>
+            <span class="tag" id="b1Tag"></span>
+          </div>
+          <p class="card-desc" id="b1Desc"></p>
+          <span class="card-cta" id="b1Cta"></span>
+        </div>
+      </a>
+
+      <!-- BOTÓN 2: Google Play App -->
+      <a class="btn-card"
+         href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp"
+         target="_blank" rel="noopener noreferrer">
+        <div class="num-badge">2</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title" id="b2Title"></span>
+            <span class="tag" id="b2Tag"></span>
+          </div>
+          <p class="card-desc" id="b2Desc"></p>
+          <span class="card-cta" id="b2Cta"></span>
+        </div>
+      </a>
+
+      <!-- BOTÓN 3: YouTube @VolpSound -->
+      <a class="btn-card"
+         href="https://www.youtube.com/@VolpSound"
+         target="_blank" rel="noopener noreferrer">
+        <div class="num-badge">3</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title" id="b3Title"></span>
+            <span class="tag" id="b3Tag"></span>
+          </div>
+          <p class="card-desc" id="b3Desc"></p>
+          <span class="card-cta" id="b3Cta"></span>
+        </div>
+      </a>
+
+      <!-- BOTÓN 4: Spotify / Apple Music (apunta al Hub oficial; puedes cambiarlo por tu link directo de artista/DistroKid) -->
+      <a class="btn-card"
+         href="https://volpcsinfo.github.io/volpsound-hub/"
+         target="_blank" rel="noopener noreferrer">
+        <div class="num-badge">4</div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title" id="b4Title"></span>
+            <span class="tag" id="b4Tag"></span>
+          </div>
+          <p class="card-desc" id="b4Desc"></p>
+          <span class="card-cta" id="b4Cta"></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="night-guide">
+      <h2 id="guideTitle"></h2>
+      <ul class="night-list">
+        <li id="gN2"></li>
+        <li id="gN3"></li>
+        <li id="gN4"></li>
+        <li id="gN7"></li>
+      </ul>
+    </section>
+
+    <div class="disclaimer" id="disclaimerBox"></div>
+
+    <footer>
+      <p>
+        <span id="footerCopy">© 2026 VolpSound</span> ·
+        <a href="https://volpcsinfo.github.io/volpsound-hub/" target="_blank" rel="noopener noreferrer" id="hubLink">VolpSound Hub</a>
+      </p>
+      <div class="lang-pills" id="langPills"></div>
+    </footer>
+  </main>
+
+  <script>
+    const LANGS = {
+      es: {
+        name: "Español",
+        dir: "ltr",
+        langLabel: "Idioma",
+        badge: "Material de apoyo oficial del libro",
+        heroTitle: "Protocolo de 7 Noches — Kit de Acceso Rápido",
+        heroSubtitle: "Elige el botón que indica tu noche de práctica. Funciona en iPhone, Android, tablet y computadora.",
+        b1Title: "Descargar Kit de Prueba Gratuito (WAV sin anuncios)",
+        b1Tag: "iPhone · PC · Android ($0)",
+        b1Desc: "Audios WAV sin compresión para usar sin conexión y en Modo Avión desde Gumroad (Noches 3 y 4).",
+        b1Cta: "Ir a descarga gratuita →",
+        b2Title: "Abrir App VolpSound (Calibrador + Filtro Notch Offline)",
+        b2Tag: "Solo Android",
+        b2Desc: "Asistente de calibración, filtro Notch dinámico, temporizadores hasta 12h y reportes PDF (Noches 2, 3 y 7).",
+        b2Cta: "Abrir en Google Play →",
+        b3Title: "Sesiones Pantalla Negra 10h y Tests Cortos 30s",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Pruebas de 30s para ubicar tu rango (Noche 2) y sesiones Black Screen de 10h sin luz azul (Noche 4).",
+        b3Cta: "Abrir canal de YouTube →",
+        b4Title: "Escuchar en Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "Catálogo oficial de VolpSound para consolidar tu hábito diario y escuchar al viajar (Noche 7).",
+        b4Cta: "Ver plataformas de streaming →",
+        guideTitle: "¿En qué noche vas? Acceso rápido:",
+        gN2: "<strong>Noche 2 (Identifica tu rango):</strong> Botón 2 (Android) o Botón 3 (Tests cortos de 30s en iPhone/PC).",
+        gN3: "<strong>Noche 3 (Primer audio Notch):</strong> Botón 1 (Free Sampler WAV) o Botón 2 (App Android).",
+        gN4: "<strong>Noche 4 (Cero luz azul y cero cortes):</strong> Botón 3 (Black Screen 10h) o Botón 1 (WAV en Modo Avión).",
+        gN7: "<strong>Noche 7 (Consolidación y hábito):</strong> Botón 2 (Reportes PDF/App) y Botón 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Recordatorio de seguridad (Punto de Mezcla):</strong> Escucha siempre a volumen bajo o moderado, apenas por debajo o a la par de tu percepción, sin forzar el oído. Guía educativa de higiene del sueño y bienestar acústico; no sustituye diagnóstico ni atención médica profesional.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Ver todos los enlaces en VolpSound Hub"
+      },
+      en: {
+        name: "English",
+        dir: "ltr",
+        langLabel: "Language",
+        badge: "Official Book Companion",
+        heroTitle: "7-Night Acoustic Protocol — Quick Access Kit",
+        heroSubtitle: "Select the button matching tonight's step. Works on iPhone, Android, tablet, and desktop.",
+        b1Title: "Download Free Trial Kit (Ad-Free WAV)",
+        b1Tag: "iPhone · PC · Android ($0)",
+        b1Desc: "Uncompressed WAV loops for offline playback in Airplane Mode via Gumroad (Nights 3 & 4).",
+        b1Cta: "Get free download →",
+        b2Title: "Open VolpSound App (Calibrator + Offline Notch Filter)",
+        b2Tag: "Android Only",
+        b2Desc: "Frequency calibration wizard, dynamic Notch filter, up to 12h timers, and PDF reports (Nights 2, 3 & 7).",
+        b2Cta: "Open on Google Play →",
+        b3Title: "10h Black Screen Sessions & 30s Quick Tests",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "30s samples to locate your approximate range (Night 2) and zero-light 10h Black Screen loops (Night 4).",
+        b3Cta: "Open YouTube channel →",
+        b4Title: "Listen on Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "Official VolpSound catalog to maintain your daily rest habit and travel sessions (Night 7).",
+        b4Cta: "Open streaming links →",
+        guideTitle: "Which night are you on?",
+        gN2: "<strong>Night 2 (Find your range):</strong> Button 2 (Android) or Button 3 (30s quick tests for iPhone/PC).",
+        gN3: "<strong>Night 3 (First Notch audio):</strong> Button 1 (Free WAV Sampler) or Button 2 (Android App).",
+        gN4: "<strong>Night 4 (Zero blue light & no cuts):</strong> Button 3 (10h Black Screen) or Button 1 (Offline WAV).",
+        gN7: "<strong>Night 7 (Long-term habit):</strong> Button 2 (App PDF reports) & Button 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Safety Reminder (Mixing Point):</strong> Always listen at a low, comfortable volume—just below or level with your ringing. Educational sleep hygiene and acoustic wellness guide; not medical advice or treatment.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "All links on VolpSound Hub"
+      },
+      de: {
+        name: "Deutsch",
+        dir: "ltr",
+        langLabel: "Sprache",
+        badge: "Offizielles Begleitmaterial zum Buch",
+        heroTitle: "7-Nächte-Protokoll — Schnellzugriffs-Kit",
+        heroSubtitle: "Wählen Sie den passenden Button für Ihre heutige Nacht. Funktioniert auf iPhone, Android, Tablet und PC.",
+        b1Title: "Kostenloses Test-Kit herunterladen (WAV ohne Werbung)",
+        b1Tag: "iPhone · PC · Android (0 €)",
+        b1Desc: "Unkomprimierte WAV-Dateien für die Offline-Wiedergabe im Flugmodus über Gumroad (Nächte 3 & 4).",
+        b1Cta: "Zum kostenlosen Download →",
+        b2Title: "VolpSound App öffnen (Kalibrator + Offline-Notch-Filter)",
+        b2Tag: "Nur Android",
+        b2Desc: "Frequenz-Assistent, dynamischer Notch-Filter, 12h-Timer und PDF-Berichte (Nächte 2, 3 & 7).",
+        b2Cta: "Bei Google Play öffnen →",
+        b3Title: "10h Black-Screen-Sessions & 30s-Kurztests",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "30s-Tests zur Bereichsbestimmung (Nacht 2) und 10h-Sessions ohne Blaulicht (Nacht 4).",
+        b3Cta: "YouTube-Kanal öffnen →",
+        b4Title: "Auf Spotify / Apple Music hören",
+        b4Tag: "Streaming",
+        b4Desc: "Offizieller VolpSound-Katalog für Ihre abendliche Routine und unterwegs (Nacht 7).",
+        b4Cta: "Streaming-Plattformen ansehen →",
+        guideTitle: "In welcher Nacht sind Sie?",
+        gN2: "<strong>Nacht 2 (Bereich finden):</strong> Button 2 (Android) oder Button 3 (30s-Tests für iPhone/PC).",
+        gN3: "<strong>Nacht 3 (Erstes Notch-Audio):</strong> Button 1 (Gratis-WAV) oder Button 2 (Android-App).",
+        gN4: "<strong>Nacht 4 (Kein Blaulicht, keine Unterbrechung):</strong> Button 3 (10h Black Screen) oder Button 1 (Offline-WAV).",
+        gN7: "<strong>Nacht 7 (Gewohnheit festigen):</strong> Button 2 (PDF-Berichte) & Button 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Sicherheitshinweis (Mischpunkt):</strong> Hören Sie immer mit geringer, angenehmer Lautstärke. Leitfaden für Schlafhygiene und akustisches Wohlbefinden; ersetzt keine ärztliche Beratung.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Alle Links im VolpSound Hub"
+      },
+      fr: {
+        name: "Français",
+        dir: "ltr",
+        langLabel: "Langue",
+        badge: "Ressources officielles du livre",
+        heroTitle: "Protocole 7 Nuits — Kit d'Accès Rapide",
+        heroSubtitle: "Choisissez le bouton correspondant à votre nuit. Compatible iPhone, Android, tablette et ordinateur.",
+        b1Title: "Télécharger le Kit d'Essai Gratuit (WAV sans pub)",
+        b1Tag: "iPhone · PC · Android (0 €)",
+        b1Desc: "Fichiers WAV non compressés pour une écoute hors ligne en mode Avion via Gumroad (Nuits 3 et 4).",
+        b1Cta: "Téléchargement gratuit →",
+        b2Title: "Ouvrir l'app VolpSound (Calibrateur + Filtre Notch)",
+        b2Tag: "Android uniquement",
+        b2Desc: "Assistant de fréquence, filtre Notch dynamique, minuteurs 12h et rapports PDF (Nuits 2, 3 et 7).",
+        b2Cta: "Ouvrir sur Google Play →",
+        b3Title: "Sessions Écran Noir 10h et Tests Courts 30s",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Tests de 30s pour situer votre plage (Nuit 2) et sessions 10h sans lumière bleue (Nuit 4).",
+        b3Cta: "Ouvrir la chaîne YouTube →",
+        b4Title: "Écouter sur Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "Catalogue officiel VolpSound pour entretenir votre routine nocturne et en voyage (Nuit 7).",
+        b4Cta: "Voir les plateformes →",
+        guideTitle: "À quelle nuit êtes-vous ?",
+        gN2: "<strong>Nuit 2 (Repérer votre plage) :</strong> Bouton 2 (Android) ou Bouton 3 (Tests 30s sur iPhone/PC).",
+        gN3: "<strong>Nuit 3 (Premier audio Notch) :</strong> Bouton 1 (Kit WAV gratuit) ou Bouton 2 (App Android).",
+        gN4: "<strong>Nuit 4 (Zéro lumière bleue et coupure) :</strong> Bouton 3 (Écran Noir 10h) ou Bouton 1 (WAV hors ligne).",
+        gN7: "<strong>Nuit 7 (Consolider l'habitude) :</strong> Bouton 2 (Rapports PDF) et Bouton 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Rappel de sécurité (Point de Mélange) :</strong> Écoutez toujours à faible volume confortable. Guide éducatif d'hygiène du sommeil et de bien-être acoustique ; ne remplace pas un avis médical.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Tous les liens sur VolpSound Hub"
+      },
+      it: {
+        name: "Italiano",
+        dir: "ltr",
+        langLabel: "Lingua",
+        badge: "Materiale di supporto ufficiale del libro",
+        heroTitle: "Protocollo di 7 Notti — Kit di Accesso Rapido",
+        heroSubtitle: "Scegli il pulsante indicato per la tua notte di pratica. Funziona su iPhone, Android, tablet e PC.",
+        b1Title: "Scarica Kit di Prova Gratuito (WAV senza pubblicità)",
+        b1Tag: "iPhone · PC · Android (0 €)",
+        b1Desc: "Audio WAV non compressi per l'ascolto offline in Modalità Aereo su Gumroad (Notti 3 e 4).",
+        b1Cta: "Vai al download gratuito →",
+        b2Title: "Apri App VolpSound (Calibratore + Filtro Notch Offline)",
+        b2Tag: "Solo Android",
+        b2Desc: "Procedura guidata, filtro Notch dinamico, timer fino a 12 ore e report PDF (Notti 2, 3 e 7).",
+        b2Cta: "Apri su Google Play →",
+        b3Title: "Sessioni Schermo Nero 10h e Test Brevi 30s",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Test di 30s per individuare la fascia (Notte 2) e sessioni Black Screen da 10h senza luce blu (Notte 4).",
+        b3Cta: "Apri canale YouTube →",
+        b4Title: "Ascolta su Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "Catalogo ufficiale VolpSound per mantenere la tua routine serale e in viaggio (Notte 7).",
+        b4Cta: "Vedi piattaforme streaming →",
+        guideTitle: "A che notte sei?",
+        gN2: "<strong>Notte 2 (Trova la tua fascia):</strong> Pulsante 2 (Android) o Pulsante 3 (Test 30s su iPhone/PC).",
+        gN3: "<strong>Notte 3 (Primo audio Notch):</strong> Pulsante 1 (WAV gratuito) o Pulsante 2 (App Android).",
+        gN4: "<strong>Notte 4 (Zero luce blu e interruzioni):</strong> Pulsante 3 (Black Screen 10h) o Pulsante 1 (WAV offline).",
+        gN7: "<strong>Notte 7 (Consolidamento):</strong> Pulsante 2 (Report PDF) e Pulsante 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Promemoria sicurezza (Punto di Miscela):</strong> Ascolta sempre a volume basso e confortevole. Guida educativa di igiene del sonno e benessere acustico; non sostituisce il parere medico.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Tutti i link su VolpSound Hub"
+      },
+      pt: {
+        name: "Português",
+        dir: "ltr",
+        langLabel: "Idioma",
+        badge: "Material de apoio oficial do livro",
+        heroTitle: "Protocolo de 7 Noites — Kit de Acesso Rápido",
+        heroSubtitle: "Escolha o botão da sua noite de prática. Funciona em iPhone, Android, tablet e computador.",
+        b1Title: "Baixar Kit de Teste Gratuito (WAV sem anúncios)",
+        b1Tag: "iPhone · PC · Android (Grátis)",
+        b1Desc: "Áudios WAV sem compressão para usar offline em Modo Avião pelo Gumroad (Noites 3 e 4).",
+        b1Cta: "Ir para download gratuito →",
+        b2Title: "Abrir App VolpSound (Calibrador + Filtro Notch Offline)",
+        b2Tag: "Somente Android",
+        b2Desc: "Assistente de frequência, filtro Notch dinâmico, temporizador de até 12h e relatórios PDF (Noites 2, 3 e 7).",
+        b2Cta: "Abrir no Google Play →",
+        b3Title: "Sessões Tela Preta 10h e Testes Curtos 30s",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Testes de 30s para achar sua faixa (Noite 2) e sessões Black Screen de 10h sem luz azul (Noite 4).",
+        b3Cta: "Abrir canal do YouTube →",
+        b4Title: "Ouvir no Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "Catálogo oficial da VolpSound para manter seu hábito diário e ouvir em viagens (Noite 7).",
+        b4Cta: "Ver plataformas de streaming →",
+        guideTitle: "Em qual noite você está?",
+        gN2: "<strong>Noite 2 (Identifique sua faixa):</strong> Botão 2 (Android) ou Botão 3 (Testes de 30s no iPhone/PC).",
+        gN3: "<strong>Noite 3 (Primeiro áudio Notch):</strong> Botão 1 (Sampler WAV grátis) ou Botão 2 (App Android).",
+        gN4: "<strong>Noite 4 (Zero luz azul e cortes):</strong> Botão 3 (Tela Preta 10h) ou Botão 1 (WAV offline).",
+        gN7: "<strong>Noite 7 (Consolidar o hábito):</strong> Botão 2 (Relatórios PDF) e Botão 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Lembrete de segurança (Ponto de Mistura):</strong> Ouça sempre em volume baixo e confortável. Guia educativo de higiene do sono e bem-estar acústico; não substitui avaliação médica.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Todos os links no VolpSound Hub"
+      },
+      ja: {
+        name: "日本語",
+        dir: "ltr",
+        langLabel: "言語",
+        badge: "書籍公式サポートキット",
+        heroTitle: "7夜の音響プロトコル — クイックアクセス",
+        heroSubtitle: "今夜のステップに合うボタンを選択してください。iPhone・Android・タブレット・PC対応。",
+        b1Title: "無料お試しキットをダウンロード (広告なしWAV)",
+        b1Tag: "iPhone · PC · Android (無料)",
+        b1Desc: "Gumroadから機内モードでも使える非圧縮WAVループを入手（第3夜・第4夜）。",
+        b1Cta: "無料ダウンロードへ →",
+        b2Title: "VolpSoundアプリを開く (周波数測定・ノッチフィルター)",
+        b2Tag: "Android専用",
+        b2Desc: "周波数調整ウィザード、動的ノッチフィルター、最大12時間タイマー、PDFレポート（第2・3・7夜）。",
+        b2Cta: "Google Playで開く →",
+        b3Title: "10時間ブラックスクリーン＆30秒テスト",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "音域の目安を探す30秒テスト（第2夜）とブルーライトなしの10時間再生（第4夜）。",
+        b3Cta: "YouTubeチャンネルへ →",
+        b4Title: "Spotify / Apple Music で聴く",
+        b4Tag: "ストリーミング",
+        b4Desc: "毎日の習慣づくりや旅行中のリラックスに使える公式カタログ（第7夜）。",
+        b4Cta: "配信サービスを見る →",
+        guideTitle: "今夜は何日目ですか？",
+        gN2: "<strong>第2夜（音域の確認）：</strong> ボタン2（Android）またはボタン3（iPhone/PC向け30秒テスト）。",
+        gN3: "<strong>第3夜（初めてのノッチ音）：</strong> ボタン1（無料WAV）またはボタン2（Androidアプリ）。",
+        gN4: "<strong>第4夜（暗画面・途切れ防止）：</strong> ボタン3（10時間黒画面）またはボタン1（オフラインWAV）。",
+        gN7: "<strong>第7夜（習慣の定着）：</strong> ボタン2（PDFレポート）およびボタン4（Spotify / Apple Music）。",
+        disclaimer: "<strong>安全の目安（ミキシングポイント）：</strong> 常に小さく心地よい音量でお聴きください。睡眠衛生と音響リラクゼーションのガイドであり、医療行為や診断に代わるものではありません。",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "VolpSound Hub で全リンクを見る"
+      },
+      ko: {
+        name: "한국어",
+        dir: "ltr",
+        langLabel: "언어",
+        badge: "도서 공식 지원 키트",
+        heroTitle: "7일 밤 사운드 프로토콜 — 빠른 접속 키트",
+        heroSubtitle: "오늘 밤 단계에 맞는 버튼을 선택하세요. iPhone, Android, 태블릿, PC에서 모두 작동합니다.",
+        b1Title: "무료 체험 키트 다운로드 (무광고 WAV)",
+        b1Tag: "iPhone · PC · Android (무료)",
+        b1Desc: "Gumroad에서 비행기 모드 오프라인 재생이 가능한 무압축 WAV 파일을 받으세요 (3·4일 차).",
+        b1Cta: "무료 다운로드 이동 →",
+        b2Title: "VolpSound 앱 열기 (주파수 측정 + 오프라인 노치 필터)",
+        b2Tag: "Android 전용",
+        b2Desc: "주파수 보정 마법사, 동적 노치 필터, 최대 12시간 타이머 및 PDF 리포트 (2·3·7일 차).",
+        b2Cta: "Google Play에서 열기 →",
+        b3Title: "10시간 블랙 스크린 및 30초 짧은 테스트",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "대략적인 대역을 찾는 30초 테스트(2일 차)와 블루라이트 없는 10시간 세션(4일 차).",
+        b3Cta: "YouTube 채널 열기 →",
+        b4Title: "Spotify / Apple Music에서 듣기",
+        b4Tag: "스트리밍",
+        b4Desc: "매일의 수면 습관 유지와 여행 중 청취를 위한 공식 카탈로그 (7일 차).",
+        b4Cta: "스트리밍 링크 보기 →",
+        guideTitle: "몇 일 차 밤인가요?",
+        gN2: "<strong>2일 차 (대역 찾기):</strong> 버튼 2 (Android) 또는 버튼 3 (iPhone/PC용 30초 테스트).",
+        gN3: "<strong>3일 차 (첫 노치 오디오):</strong> 버튼 1 (무료 WAV) 또는 버튼 2 (Android 앱).",
+        gN4: "<strong>4일 차 (블루라이트·끊김 방지):</strong> 버튼 3 (10시간 블랙 스크린) 또는 버튼 1 (오프라인 WAV).",
+        gN7: "<strong>7일 차 (습관 정착):</strong> 버튼 2 (앱 PDF 리포트) 및 버튼 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>안전 수칙 (믹싱 포인트):</strong> 항상 낮고 편안한 볼륨으로 들으세요. 수면 위생 및 음향 웰빙 안내서이며 의학적 진단이나 치료를 대체하지 않습니다.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "VolpSound Hub에서 모든 링크 보기"
+      },
+      ar: {
+        name: "العربية",
+        dir: "rtl",
+        langLabel: "اللغة",
+        badge: "المواد الداعمة الرسمية للكتاب",
+        heroTitle: "بروتوكول 7 ليالٍ — مجموعة الوصول السريع",
+        heroSubtitle: "اختر الزر المناسب لليلتك الحالية. يعمل على iPhone وAndroid والأجهزة اللوحية والكمبيوتر.",
+        b1Title: "تنزيل حزمة التجربة المجانية (WAV بدون إعلانات)",
+        b1Tag: "iPhone · PC · Android (مجاناً)",
+        b1Desc: "ملفات WAV غير مضغوطة للتشغيل دون إنترنت وفي وضع الطيران عبر Gumroad (الليلتان 3 و4).",
+        b1Cta: "الانتقال إلى التنزيل المجاني ←",
+        b2Title: "فتح تطبيق VolpSound (معايرة + فلتر Notch دون إنترنت)",
+        b2Tag: "Android فقط",
+        b2Desc: "مساعد المعايرة، فلتر Notch ديناميكي، مؤقت حتى 12 ساعة وتقارير PDF (الليالي 2 و3 و7).",
+        b2Cta: "الفتح في Google Play ←",
+        b3Title: "جلسات شاشة سوداء 10 ساعات واختبارات 30 ثانية",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "اختبارات سريعة 30 ثانية لتحديد النطاق (الليلة 2) وجلسات 10 ساعات بدون ضوء أزرق (الليلة 4).",
+        b3Cta: "فتح قناة يوتيوب ←",
+        b4Title: "الاستماع عبر Spotify / Apple Music",
+        b4Tag: "بث مباشر",
+        b4Desc: "مكتبة VolpSound الرسمية للحفاظ على روتينك الليلي وأثناء السفر (الليلة 7).",
+        b4Cta: "عرض منصات الاستماع ←",
+        guideTitle: "في أي ليلة أنت الآن؟",
+        gN2: "<strong>الليلة 2 (تحديد النطاق):</strong> الزر 2 (Android) أو الزر 3 (اختبارات 30 ثانية على iPhone/PC).",
+        gN3: "<strong>الليلة 3 (أول صوت Notch):</strong> الزر 1 (ملفات WAV مجانية) أو الزر 2 (تطبيق Android).",
+        gN4: "<strong>الليلة 4 (بدون ضوء أزرق أو انقطاع):</strong> الزر 3 (شاشة سوداء 10 ساعات) أو الزر 1 (WAV دون إنترنت).",
+        gN7: "<strong>الليلة 7 (ترسيخ العادة):</strong> الزر 2 (تقارير PDF) والزر 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>تذكير بالسلامة (نقطة المزج):</strong> استمع دائماً بمستوى صوت منخفض ومريح. هذا دليل تثقيفي لصحة النوم والراحة السمعية ولا يغني عن الاستشارة الطبية المتخصصة.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "جميع الروابط في VolpSound Hub"
+      },
+      tr: {
+        name: "Türkçe",
+        dir: "ltr",
+        langLabel: "Dil",
+        badge: "Kitabın Resmi Destek Kiti",
+        heroTitle: "7 Gece Protokolü — Hızlı Erişim Kiti",
+        heroSubtitle: "Bu geceki adımınıza uygun düğmeyi seçin. iPhone, Android, tablet ve bilgisayarda çalışır.",
+        b1Title: "Ücretsiz Deneme Kitini İndir (Reklamsız WAV)",
+        b1Tag: "iPhone · PC · Android (Ücretsiz)",
+        b1Desc: "Gumroad üzerinden Uçak Modunda çevrimdışı kullanım için sıkıştırılmamış WAV dosyaları (3. ve 4. Gece).",
+        b1Cta: "Ücretsiz indirmeye git →",
+        b2Title: "VolpSound Uygulamasını Aç (Kalibratör + Çevrimdışı Notch)",
+        b2Tag: "Yalnızca Android",
+        b2Desc: "Frekans sihirbazı, dinamik Notch filtresi, 12 saate kadar zamanlayıcı ve PDF raporları (2, 3 ve 7. Gece).",
+        b2Cta: "Google Play'de aç →",
+        b3Title: "10 Saat Siyah Ekran ve 30sn Kısa Testler",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Aralığınızı bulmak için 30sn testler (2. Gece) ve mavi ışıksız 10 saatlik oturumlar (4. Gece).",
+        b3Cta: "YouTube kanalını aç →",
+        b4Title: "Spotify / Apple Music'te Dinle",
+        b4Tag: "Yayın",
+        b4Desc: "Günlük uyku alışkanlığınızı sürdürmek ve seyahatler için resmi VolpSound kataloğu (7. Gece).",
+        b4Cta: "Yayın platformlarını gör →",
+        guideTitle: "Hangi gecedesiniz?",
+        gN2: "<strong>2. Gece (Aralığınızı bulun):</strong> Düğme 2 (Android) veya Düğme 3 (iPhone/PC için 30sn testler).",
+        gN3: "<strong>3. Gece (İlk Notch sesi):</strong> Düğme 1 (Ücretsiz WAV) veya Düğme 2 (Android Uygulaması).",
+        gN4: "<strong>4. Gece (Mavi ışık ve kesinti yok):</strong> Düğme 3 (10s Siyah Ekran) veya Düğme 1 (Çevrimdışı WAV).",
+        gN7: "<strong>7. Gece (Alışkanlığı pekiştirin):</strong> Düğme 2 (PDF raporları) ve Düğme 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Güvenlik Hatırlatması (Karışım Noktası):</strong> Her zaman düşük ve rahat bir ses seviyesinde dinleyin. Uyku hijyeni ve akustik konfor rehberidir; tıbbi tavsiye yerine geçmez.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Tüm bağlantılar VolpSound Hub'da"
+      },
+      ru: {
+        name: "Русский",
+        dir: "ltr",
+        langLabel: "Язык",
+        badge: "Официальный комплект к книге",
+        heroTitle: "Протокол 7 ночей — Быстрый доступ",
+        heroSubtitle: "Выберите кнопку для вашего текущего шага. Работает на iPhone, Android, планшете и ПК.",
+        b1Title: "Скачать бесплатный набор (WAV без рекламы)",
+        b1Tag: "iPhone · ПК · Android (0 ₽)",
+        b1Desc: "Несжатые WAV-файлы на Gumroad для прослушивания офлайн и в авиарежиме (Ночи 3 и 4).",
+        b1Cta: "Перейти к скачиванию →",
+        b2Title: "Открыть приложение VolpSound (Калибратор + Notch-фильтр)",
+        b2Tag: "Только Android",
+        b2Desc: "Помощник калибровки, динамический Notch-фильтр, таймеры до 12 ч и PDF-отчёты (Ночи 2, 3 и 7).",
+        b2Cta: "Открыть в Google Play →",
+        b3Title: "Сессии Black Screen 10 ч и короткие тесты 30 с",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Тесты по 30 с для оценки диапазона (Ночь 2) и 10-часовые сессии без синего света (Ночь 4).",
+        b3Cta: "Открыть канал YouTube →",
+        b4Title: "Слушать в Spotify / Apple Music",
+        b4Tag: "Стриминг",
+        b4Desc: "Официальный каталог VolpSound для ежедневного отдыха и поездок (Ночь 7).",
+        b4Cta: "Открыть стриминг-ссылки →",
+        guideTitle: "На какой вы ночи?",
+        gN2: "<strong>Ночь 2 (Найти диапазон):</strong> Кнопка 2 (Android) или Кнопка 3 (тесты 30 с для iPhone/ПК).",
+        gN3: "<strong>Ночь 3 (Первый Notch-звук):</strong> Кнопка 1 (бесплатный WAV) или Кнопка 2 (приложение Android).",
+        gN4: "<strong>Ночь 4 (Без синего света и пауз):</strong> Кнопка 3 (Black Screen 10 ч) или Кнопка 1 (WAV офлайн).",
+        gN7: "<strong>Ночь 7 (Закрепление привычки):</strong> Кнопка 2 (PDF-отчёты) и Кнопка 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Памятка по безопасности (Точка смешивания):</strong> Всегда слушайте на тихой, комфортной громкости. Образовательное руководство по гигиене сна; не заменяет консультацию врача.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Все ссылки в VolpSound Hub"
+      },
+      nl: {
+        name: "Nederlands",
+        dir: "ltr",
+        langLabel: "Taal",
+        badge: "Officiële ondersteuning bij het boek",
+        heroTitle: "7-Nachten Protocol — Snelle Toegangskit",
+        heroSubtitle: "Kies de knop voor uw nacht van vanavond. Werkt op iPhone, Android, tablet en computer.",
+        b1Title: "Gratis Proefpakket downloaden (WAV zonder reclame)",
+        b1Tag: "iPhone · PC · Android (€ 0)",
+        b1Desc: "Ongecomprimeerde WAV-audio via Gumroad voor offline gebruik in vliegtuigmodus (Nacht 3 & 4).",
+        b1Cta: "Naar gratis download →",
+        b2Title: "Open VolpSound App (Kalibrator + Offline Notch-filter)",
+        b2Tag: "Alleen Android",
+        b2Desc: "Frequentie-wizard, dynamisch Notch-filter, timers tot 12u en PDF-rapporten (Nacht 2, 3 & 7).",
+        b2Cta: "Openen in Google Play →",
+        b3Title: "10u Black Screen-sessies & 30s Korte Tests",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Tests van 30s om uw bereik te vinden (Nacht 2) en 10u-sessies zonder blauw licht (Nacht 4).",
+        b3Cta: "YouTube-kanaal openen →",
+        b4Title: "Luisteren op Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "Officiële VolpSound-catalogus voor uw vaste avondroutine en onderweg (Nacht 7).",
+        b4Cta: "Streamingplatforms bekijken →",
+        guideTitle: "In welke nacht bent u?",
+        gN2: "<strong>Nacht 2 (Bereik bepalen):</strong> Knop 2 (Android) of Knop 3 (30s-tests voor iPhone/PC).",
+        gN3: "<strong>Nacht 3 (Eerste Notch-audio):</strong> Knop 1 (Gratis WAV) of Knop 2 (Android-app).",
+        gN4: "<strong>Nacht 4 (Geen blauw licht of onderbreking):</strong> Knop 3 (10u Black Screen) of Knop 1 (Offline WAV).",
+        gN7: "<strong>Nacht 7 (Gewoonte vasthouden):</strong> Knop 2 (PDF-rapporten) en Knop 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Veiligheidstip (Mengpunt):</strong> Luister altijd op een laag en prettig volume. Educatieve gids voor slaaphygiëne en akoestisch comfort; vervangt geen medisch advies.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Alle links in VolpSound Hub"
+      },
+      el: {
+        name: "Ελληνικά",
+        dir: "ltr",
+        langLabel: "Γλώσσα",
+        badge: "Επίσημο υλικό υποστήριξης βιβλίου",
+        heroTitle: "Πρωτόκολλο 7 Νυχτών — Κιτ Γρήγορης Πρόσβασης",
+        heroSubtitle: "Επιλέξτε το κουμπί της αποψινής νύχτας. Λειτουργεί σε iPhone, Android, tablet και υπολογιστή.",
+        b1Title: "Δωρεάν Δοκιμαστικό Κιτ (WAV χωρίς διαφημίσεις)",
+        b1Tag: "iPhone · PC · Android (0 €)",
+        b1Desc: "Ασυμπίεστα αρχεία WAV από το Gumroad για χρήση εκτός σύνδεσης σε λειτουργία πτήσης (Νύχτες 3 & 4).",
+        b1Cta: "Μετάβαση στη δωρεάν λήψη →",
+        b2Title: "Άνοιγμα εφαρμογής VolpSound (Βαθμονομητής + Φίλτρο Notch)",
+        b2Tag: "Μόνο Android",
+        b2Desc: "Οδηγός συχνότητας, δυναμικό φίλτρο Notch, χρονοδιακόπτες έως 12 ώρες και αναφορές PDF (Νύχτες 2, 3 & 7).",
+        b2Cta: "Άνοιγμα στο Google Play →",
+        b3Title: "Συνεδρίες Μαύρης Οθόνης 10ω & Σύντομα Τεστ 30δ",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "Τεστ 30δ για εντοπισμό εύρους (Νύχτα 2) και συνεδρίες 10 ωρών χωρίς μπλε φως (Νύχτα 4).",
+        b3Cta: "Άνοιγμα καναλιού YouTube →",
+        b4Title: "Ακρόαση σε Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "Ο επίσημος κατάλογος VolpSound για την καθημερινή ρουτίνα ύπνου και τα ταξίδια (Νύχτα 7).",
+        b4Cta: "Προβολή πλατφορμών →",
+        guideTitle: "Σε ποια νύχτα βρίσκεστε;",
+        gN2: "<strong>Νύχτα 2 (Εντοπισμός εύρους):</strong> Κουμπί 2 (Android) ή Κουμπί 3 (Τεστ 30δ για iPhone/PC).",
+        gN3: "<strong>Νύχτα 3 (Πρώτος ήχος Notch):</strong> Κουμπί 1 (Δωρεάν WAV) ή Κουμπί 2 (Εφαρμογή Android).",
+        gN4: "<strong>Νύχτα 4 (Χωρίς μπλε φως & διακοπές):</strong> Κουμπί 3 (Μαύρη Οθόνη 10ω) ή Κουμπί 1 (WAV εκτός σύνδεσης).",
+        gN7: "<strong>Νύχτα 7 (Εδραίωση συνήθειας):</strong> Κουμπί 2 (Αναφορές PDF) & Κουμπί 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Υπενθύμιση ασφαλείας (Σημείο Μείξης):</strong> Ακούτε πάντα σε χαμηλή, άνετη ένταση. Εκπαιδευτικός οδηγός υγιεινής ύπνου και ακουστικής ευεξίας· δεν αντικαθιστά ιατρική συμβουλή.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Όλοι οι σύνδεσμοι στο VolpSound Hub"
+      },
+      hi: {
+        name: "हिन्दी",
+        dir: "ltr",
+        langLabel: "भाषा",
+        badge: "पुस्तक की आधिकारिक सहायता किट",
+        heroTitle: "7-रात्रि ध्वनि प्रोटोकॉल — त्वरित पहुँच किट",
+        heroSubtitle: "आज की रात के चरण वाला बटन चुनें। यह iPhone, Android, टैबलेट और कंप्यूटर पर काम करता है।",
+        b1Title: "मुफ़्त ट्रायल किट डाउनलोड करें (बिना विज्ञापन WAV)",
+        b1Tag: "iPhone · PC · Android (₹0)",
+        b1Desc: "Gumroad से एयरप्लेन मोड में ऑफ़लाइन चलाने के लिए अनकम्प्रेस्ड WAV ऑडियो (रात 3 और 4)।",
+        b1Cta: "मुफ़्त डाउनलोड पर जाएं →",
+        b2Title: "VolpSound ऐप खोलें (कैलिब्रेटर + ऑफ़लाइन नॉच फ़िल्टर)",
+        b2Tag: "केवल Android",
+        b2Desc: "फ़्रीक्वेंसी विज़ार्ड, डायनामिक नॉच फ़िल्टर, 12 घंटे तक के टाइमर और PDF रिपोर्ट (रात 2, 3 और 7)।",
+        b2Cta: "Google Play पर खोलें →",
+        b3Title: "10 घंटे ब्लैक स्क्रीन सत्र और 30 सेकंड के त्वरित परीक्षण",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "रेंज पहचानने के लिए 30 सेकंड के परीक्षण (रात 2) और बिना नीली रोशनी के 10 घंटे के सत्र (रात 4)।",
+        b3Cta: "YouTube चैनल खोलें →",
+        b4Title: "Spotify / Apple Music पर सुनें",
+        b4Tag: "स्ट्रीमिंग",
+        b4Desc: "दैनिक नींद की आदत और यात्रा के लिए आधिकारिक VolpSound कैटलॉग (रात 7)।",
+        b4Cta: "स्ट्रीमिंग प्लेटफ़ॉर्म देखें →",
+        guideTitle: "आप किस रात पर हैं?",
+        gN2: "<strong>रात 2 (रेंज पहचानें):</strong> बटन 2 (Android) या बटन 3 (iPhone/PC के लिए 30 सेकंड टेस्ट)।",
+        gN3: "<strong>रात 3 (पहला नॉच ऑडियो):</strong> बटन 1 (मुफ़्त WAV) या बटन 2 (Android ऐप)।",
+        gN4: "<strong>रात 4 (कोई नीली रोशनी या रुकावट नहीं):</strong> बटन 3 (10 घंटे ब्लैक स्क्रीन) या बटन 1 (ऑफ़लाइन WAV)।",
+        gN7: "<strong>रात 7 (आदत पक्की करें):</strong> बटन 2 (PDF रिपोर्ट) और बटन 4 (Spotify / Apple Music)।",
+        disclaimer: "<strong>सुरक्षा अनुस्मारक (मिक्सिंग पॉइंट):</strong> हमेशा कम और आरामदायक आवाज़ में सुनें। यह नींद की स्वच्छता और ध्वनि आराम की शैक्षिक मार्गदर्शिका है; चिकित्सा सलाह का विकल्प नहीं है।",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "VolpSound Hub पर सभी लिंक देखें"
+      },
+      zh: {
+        name: "简体中文",
+        dir: "ltr",
+        langLabel: "语言",
+        badge: "图书官方配套工具包",
+        heroTitle: "7夜声音调适方案 — 快速访问包",
+        heroSubtitle: "选择对应今晚步骤的按钮。支持 iPhone、Android、平板和电脑。",
+        b1Title: "下载免费试用包（无广告 WAV 音频）",
+        b1Tag: "iPhone · PC · Android (免费)",
+        b1Desc: "通过 Gumroad 获取无损 WAV 循环音频，支持飞行模式离线播放（第3、4夜）。",
+        b1Cta: "前往免费下载 →",
+        b2Title: "打开 VolpSound 应用（频率校准 + 离线陷波滤波）",
+        b2Tag: "仅限 Android",
+        b2Desc: "频率校准向导、动态陷波滤波、最长12小时定时及 PDF 报告（第2、3、7夜）。",
+        b2Cta: "在 Google Play 打开 →",
+        b3Title: "10小时纯黑屏助眠音频与30秒快速测试",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "用于定位大致频段的30秒测试（第2夜）以及无蓝光10小时黑屏音频（第4夜）。",
+        b3Cta: "打开 YouTube 频道 →",
+        b4Title: "在 Spotify / Apple Music 收听",
+        b4Tag: "流媒体",
+        b4Desc: "VolpSound 官方音频库，助您巩固日常习惯并在旅途中收听（第7夜）。",
+        b4Cta: "查看流媒体平台 →",
+        guideTitle: "您目前进行到第几夜？",
+        gN2: "<strong>第2夜（识别频段）：</strong> 按钮2（Android）或按钮3（iPhone/PC 使用30秒短测试）。",
+        gN3: "<strong>第3夜（首次陷波音频）：</strong> 按钮1（免费 WAV 试用包）或按钮2（Android 应用）。",
+        gN4: "<strong>第4夜（无蓝光、不中断）：</strong> 按钮3（10小时黑屏）或按钮1（离线 WAV）。",
+        gN7: "<strong>第7夜（巩固习惯）：</strong> 按钮2（应用 PDF 报告）与按钮4（Spotify / Apple Music）。",
+        disclaimer: "<strong>安全提示（混合点原则）：</strong> 请始终保持低且舒适的音量。本页面为睡眠卫生与声音舒适科普指南，不能替代专业医疗建议或诊断。",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "在 VolpSound Hub 查看全部链接"
+      },
+      sv: {
+        name: "Svenska",
+        dir: "ltr",
+        langLabel: "Språk",
+        badge: "Officiellt stödmaterial till boken",
+        heroTitle: "7-Nättersprotokollet — Snabbåtkomstkit",
+        heroSubtitle: "Välj knappen som passar kvällens steg. Fungerar på iPhone, Android, surfplatta och dator.",
+        b1Title: "Ladda ner gratis testkit (Reklamfri WAV)",
+        b1Tag: "iPhone · PC · Android (0 kr)",
+        b1Desc: "Okomprimerade WAV-slingor via Gumroad för offline-lyssning i flygplansläge (Natt 3 & 4).",
+        b1Cta: "Till gratis nedladdning →",
+        b2Title: "Öppna VolpSound-appen (Kalibrator + Offline Notchfilter)",
+        b2Tag: "Endast Android",
+        b2Desc: "Frekvensguide, dynamiskt notchfilter, timer upp till 12h och PDF-rapporter (Natt 2, 3 & 7).",
+        b2Cta: "Öppna på Google Play →",
+        b3Title: "10h Svart Skärm & 30s Snabbtester",
+        b3Tag: "YouTube @VolpSound",
+        b3Desc: "30s-tester för att hitta ditt omfång (Natt 2) och 10h-sessioner utan blått ljus (Natt 4).",
+        b3Cta: "Öppna YouTube-kanal →",
+        b4Title: "Lyssna på Spotify / Apple Music",
+        b4Tag: "Streaming",
+        b4Desc: "VolpSounds officiella katalog för att behålla din kvällsvana och på resa (Natt 7).",
+        b4Cta: "Visa streamingtjänster →",
+        guideTitle: "Vilken natt är du på?",
+        gN2: "<strong>Natt 2 (Hitta omfång):</strong> Knapp 2 (Android) eller Knapp 3 (30s-tester för iPhone/PC).",
+        gN3: "<strong>Natt 3 (Första Notchljudet):</strong> Knapp 1 (Gratis WAV) eller Knapp 2 (Android-app).",
+        gN4: "<strong>Natt 4 (Inget blått ljus/avbrott):</strong> Knapp 3 (10h Svart Skärm) eller Knapp 1 (Offline WAV).",
+        gN7: "<strong>Natt 7 (Befäst vanan):</strong> Knapp 2 (PDF-rapporter) & Knapp 4 (Spotify / Apple Music).",
+        disclaimer: "<strong>Säkerhetspåminnelse (Blandningspunkt):</strong> Lyssna alltid på låg och behaglig volym. Utbildande guide för sömnhygien och akustisk komfort; ersätter inte medicinsk rådgivning.",
+        footerCopy: "© 2026 VolpSound",
+        hubLink: "Alla länkar på VolpSound Hub"
+      }
+    };
+
+    const langSelect = document.getElementById("langSelect");
+    const langPills = document.getElementById("langPills");
+
+    Object.entries(LANGS).forEach(([code, data]) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = data.name;
+      langSelect.appendChild(opt);
+
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "lang-pill";
+      pill.dataset.lang = code;
+      pill.textContent = data.name;
+      pill.addEventListener("click", () => applyLang(code, true));
+      langPills.appendChild(pill);
+    });
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("lang");
+      if (fromUrl && LANGS[fromUrl]) return fromUrl;
+
+      const saved = localStorage.getItem("volpsound_guia_lang");
+      if (saved && LANGS[saved]) return saved;
+
+      const nav = (navigator.language || "es").toLowerCase();
+      const base = nav.split("-")[0];
+      if (LANGS[base]) return base;
+      return "es";
+    }
+
+    function applyLang(code, save) {
+      const t = LANGS[code] || LANGS.es;
+      document.documentElement.lang = code;
+      document.documentElement.dir = t.dir;
+      document.title = "VolpSound — " + t.heroTitle;
+
+      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("badgeText").textContent = t.badge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+
+      document.getElementById("b1Title").textContent = t.b1Title;
+      document.getElementById("b1Tag").textContent = t.b1Tag;
+      document.getElementById("b1Desc").textContent = t.b1Desc;
+      document.getElementById("b1Cta").textContent = t.b1Cta;
+
+      document.getElementById("b2Title").textContent = t.b2Title;
+      document.getElementById("b2Tag").textContent = t.b2Tag;
+      document.getElementById("b2Desc").textContent = t.b2Desc;
+      document.getElementById("b2Cta").textContent = t.b2Cta;
+
+      document.getElementById("b3Title").textContent = t.b3Title;
+      document.getElementById("b3Tag").textContent = t.b3Tag;
+      document.getElementById("b3Desc").textContent = t.b3Desc;
+      document.getElementById("b3Cta").textContent = t.b3Cta;
+
+      document.getElementById("b4Title").textContent = t.b4Title;
+      document.getElementById("b4Tag").textContent = t.b4Tag;
+      document.getElementById("b4Desc").textContent = t.b4Desc;
+      document.getElementById("b4Cta").textContent = t.b4Cta;
+
+      document.getElementById("guideTitle").textContent = t.guideTitle;
+      document.getElementById("gN2").innerHTML = t.gN2;
+      document.getElementById("gN3").innerHTML = t.gN3;
+      document.getElementById("gN4").innerHTML = t.gN4;
+      document.getElementById("gN7").innerHTML = t.gN7;
+
+      document.getElementById("disclaimerBox").innerHTML = t.disclaimer;
+      document.getElementById("footerCopy").textContent = t.footerCopy;
+      document.getElementById("hubLink").textContent = t.hubLink;
+
+      langSelect.value = code;
+      document.querySelectorAll(".lang-pill").forEach((el) => {
+        el.classList.toggle("active", el.dataset.lang === code);
+      });
+
+      if (save) {
+        localStorage.setItem("volpsound_guia_lang", code);
+      }
+    }
+
+    langSelect.addEventListener("change", (e) => applyLang(e.target.value, true));
+    applyLang(detectInitialLang(), false);
+  </script>
+</body>
+</html>
